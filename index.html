@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanskar Dewangan | Data and software</title>
+<meta name="description" content="Sanskar Dewangan, computer science graduate from Bhilai, India. Works with data and builds web apps.">
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23c9b6ff'/><circle cx='11' cy='20' r='7' fill='%23ff431a'/><circle cx='22' cy='12' r='5' fill='%231c0b3b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;700;800;900&family=Gasoek+One&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#hisaab">Skip to projects</a>
+<div id="paint" aria-hidden="true"></div>
+<canvas id="marbles" aria-hidden="true"></canvas>
+<div class="avatar"><div class="wobble"><img src="/assets/avatar/still.webp" width="768" height="846" alt="Sanskar as a 3D character with swept dark hair, glasses and a short beard"></div></div>
+
+<nav class="menu" aria-label="Main">
+  <button type="button" aria-expanded="false" aria-controls="menu-list"><span>Menu</span></button>
+  <div id="menu-list" class="sheet" inert>
+    <a href="#hisaab">Hisaab</a><a href="#gait">Freezing of gait</a><a href="#sales">More projects</a><a href="#background">Background</a><a href="#contact">Say hello</a>
+    <a class="small" href="/assets/Sanskar_Dewangan_Resume.pdf" download>Download resume</a>
+  </div>
+</nav>
+
+<main>
+<section class="scene hero" data-scene="cloud"><div class="pin">
+  <h1 aria-label="Sanskar Dewangan"><span class="line a" aria-hidden="true">SANSKAR</span><span class="line b" aria-hidden="true">DEWANGAN</span></h1>
+  <p class="foot">Data and software<br>Bhilai, India</p>
+  <p class="foot right">Scroll<svg class="down" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1v19M2 14l6 6 6-6"/></svg></p>
+</div></section>
+
+<section class="scene say" data-scene="sort"><div class="pin">
+  <p class="big top">I take messy data</p>
+  <p class="big bottom">and make it clear.</p>
+</div></section>
+
+<section class="scene hisaab" id="hisaab" data-scene="abacus"><div class="pin">
+  <h2>hisaab</h2>
+  <div class="side">
+    <div class="facts">
+      <p>Splits group bills and works out who should pay whom.</p>
+      <p>Settles any group of <i>n</i> people in at most <i>n</i> &minus; 1 payments.</p>
+      <p>Built with React, Node.js, Express and a 7-table PostgreSQL database. 13 automated tests.</p>
+    </div>
+    <p class="go"><a href="https://hisaab-settle.vercel.app">Open Hisaab</a><a href="https://github.com/Sanskarrrrr30/hisaab-expense-splitter">View code</a></p>
+  </div>
+  <div class="screen"><img src="/assets/hisaab.webp" width="1280" height="860" alt="Hisaab showing a group trip to Goa, its expenses, and four payments that settle everything"></div>
+</div></section>
+
+<section class="scene gait" id="gait" data-scene="walker"><div class="pin">
+  <h2 aria-label="Freezing of gait in Parkinson's"><span class="state on" aria-hidden="true">walking</span><span class="state" aria-hidden="true">frozen</span></h2>
+  <div class="copy"><p>Some people with Parkinson&rsquo;s suddenly cannot step forward. Our three-student team tried to spot those moments in 5.3M+ readings from wearable sensors.</p><p>I handled data and research, and co-authored the paper in IJIRT. The model reached about 70% accuracy.</p>
+  <p class="go"><a href="https://ijirt.org/publishedpaper/IJIRT195446_PAPER.pdf">Read the paper</a><a href="https://github.com/Sanskarrrrr30/parkinsons-fog-detection">View code</a></p></div>
+</div></section>
+
+<section class="scene mini sales" id="sales" data-scene="bars"><div class="pin">
+  <h2>black friday</h2>
+    <div class="copy"><p>100,000 store sales, explored by category, age and city in a team of two. I worked on the charts and documentation.</p><p>Python, Pandas, Seaborn</p>
+  <p class="go"><a href="https://github.com/Sanskarrrrr30/Black-Friday-Retail-Sales-Analysis">View code</a></p></div>
+</div></section>
+
+<section class="scene mini store" data-scene="drums"><div class="pin">
+  <h2>store database</h2>
+    <div class="copy"><p>A practice schema for an online store: users, products, stock, orders and payments.</p><p>PostgreSQL, SQL</p>
+  <p class="go"><a href="https://github.com/Sanskarrrrr30/multi-vendor-ecommerce-db-assignment">View code</a></p></div>
+</div></section>
+
+<section class="scene mini people" data-scene="team"><div class="pin">
+  <h2>staff directory</h2>
+    <div class="copy"><p>A practice app to view, search, add and edit employee records.</p><p>React, Node.js, Express, MongoDB</p>
+  <p class="go"><a href="https://github.com/Sanskarrrrr30/employee-directory">View code</a></p></div>
+</div></section>
+
+<section class="scene mini past study" id="background" data-scene="cap"><div class="pin">
+  <h2>2022 to&nbsp;2026</h2>
+  <div class="copy"><p><b>B.Tech, Computer Science Engineering</b></p><p>SRM Institute of Science and Technology, Chennai. Specialised in Big Data Analytics. CGPA 9.28/10.</p></div>
+</div></section>
+
+<section class="scene mini past lab" data-scene="flask"><div class="pin">
+  <h2>summer 2025</h2>
+  <div class="copy"><p><b>AI/ML research intern, SRM</b></p><p>Collected sputtering data from research papers for a machine learning project.</p></div>
+</div></section>
+
+<section class="scene mini past sea" data-scene="ship"><div class="pin">
+  <h2>autumn 2023</h2>
+  <div class="copy"><p><b>Data science intern, Asterisc Technocrat</b></p><p>Three guided Python tasks, including survival prediction on 1,309 Titanic records.</p></div>
+</div></section>
+
+<section class="scene tools" data-scene="belts"><div class="pin">
+  <h2 class="sr">What I use</h2>
+  <ul class="row"><li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li><li>Seaborn</li></ul>
+  <ul class="row"><li>React</li><li>Node.js</li><li>Express</li><li>JavaScript</li><li>Git</li></ul>
+  <ul class="row"><li>PostgreSQL</li><li>MongoDB</li><li>Scikit-learn</li><li>Matplotlib</li><li>Jupyter</li></ul>
+    <p class="next">Learning next: advanced SQL, Excel and Power BI</p>
+</div></section>
+</main>
+
+<footer class="scene contact" id="contact" data-scene="face"><div class="pin">
+  <h2>hello</h2>
+  <p class="ask">Hiring for a data or software role? I can start immediately, and I&rsquo;m open to relocating or working remotely.</p>
+  <p class="mail"><a href="mailto:sanskarofficial30@gmail.com">sanskarofficial30@gmail.com</a></p>
+  <p class="go"><button id="copy" type="button">Copy email</button><a href="https://www.linkedin.com/in/sanskar-dewangan-2b9387454/">LinkedIn</a><a href="https://github.com/Sanskarrrrr30">GitHub</a><a href="/assets/Sanskar_Dewangan_Resume.pdf" download>Resume</a></p>
+</div></footer>
+</body>
+</html>
