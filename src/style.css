@@ -47,7 +47,7 @@ html:not(.js) .avatar{display:none}
 .hero h1{inset:0;font:400 20vw/1 "Gasoek One","Arial Black",sans-serif;letter-spacing:0}
 /* One line along the top, one along the bottom; letters stretch towards the avatar. */
 .line{position:absolute;left:var(--left,var(--pad));white-space:nowrap}
-.line.a{top:var(--top,5rem)}.line.b{bottom:var(--bottom,2rem)}
+.line.a{top:var(--top,5rem);left:50%;translate:-50% 0}.line.b{bottom:var(--bottom,2rem)}
 .line i{display:inline-block;font-style:normal;height:var(--cap,.8em);line-height:var(--cap,.8em);transform-origin:50% 0}
 .line.b i{transform-origin:50% 100%}.line b{display:block;font-weight:400;transform:translateY(var(--drop,0));padding:.3em 0;margin:-.3em 0;
   color:transparent;background:linear-gradient(#8d8d95 22%,#f4f8fa 78%);-webkit-background-clip:text;background-clip:text}

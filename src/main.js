@@ -27,14 +27,14 @@ function fitName() {
   h1.style.fontSize = '100px';
   const c = document.createElement('canvas').getContext('2d'); c.font = '200px "Gasoek One"'; const m = c.measureText('H'), H = innerHeight, menuBox = menuButton.getBoundingClientRect();
   // As wide as the screen allows, but never so big that the letters would have to be squashed.
-  // On a phone held sideways, the first line also has to end before the menu button.
-  const beside = !tall && H < 560 ? (100 * (menuBox.left - 14 - w / 2)) / (a.offsetWidth - b.offsetWidth / 2) : Infinity;
+  // The first line is centred too, so on wide screens it has to end before the menu button.
+  const beside = tall ? Infinity : (200 * (menuBox.left - 14 - w / 2)) / a.offsetWidth;
   const most = H * (tall ? 0.2 : 0.235), F = Math.min(beside, (100 * (w - pad * 2)) / b.offsetWidth, (most / m.actualBoundingBoxAscent) * 200), k = F / 200, cap = m.actualBoundingBoxAscent * k;
   h1.style.fontSize = F + 'px';
   h1.style.setProperty('--cap', cap + 'px'); h1.style.setProperty('--drop', cap / 2 - ((m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2) * k + 'px');
   name3.cap = cap; name3.base = Math.min(most, cap * 2.6);
   // One line hugs the top, the other the bottom; the avatar stands between them.
-  const left = (w - b.offsetWidth) / 2, under = left + a.offsetWidth > menuBox.left - 12, foot = tall ? H - $('.foot').offsetTop : 0;
+  const left = (w - b.offsetWidth) / 2, under = tall && (w + a.offsetWidth) / 2 > menuBox.left - 12, foot = tall ? H - $('.foot').offsetTop : 0;
   name3.top = under ? menuBox.bottom + 12 : Math.max(18, H * 0.03); name3.bottom = tall ? foot + 14 : Math.max(18, H * 0.03);
   h1.style.setProperty('--left', left + 'px'); h1.style.setProperty('--top', name3.top + 'px'); h1.style.setProperty('--bottom', name3.bottom + 'px');
   letters.forEach((l) => { const q = l.el.getBoundingClientRect(); l.x = q.x + q.width / 2; });
@@ -97,7 +97,7 @@ const spot = (name) => ({ ...spots[name] });
 
 // Measure the space the words leave free on this screen, and fit each object inside it.
 function layout() {
-  const w = document.documentElement.clientWidth, px = 10 / vh, pad = $('.line.a').offsetLeft, menuEnd = menuButton.getBoundingClientRect().bottom, gap = tall ? 14 : Math.max(20, w * 0.025);
+  const w = document.documentElement.clientWidth, px = 10 / vh, pad = $('.line.b').offsetLeft, menuEnd = menuButton.getBoundingClientRect().bottom, gap = tall ? 14 : Math.max(20, w * 0.025);
   const box = (el) => ({ x: el.offsetLeft, y: el.offsetTop, r: el.offsetLeft + el.offsetWidth, b: el.offsetTop + el.offsetHeight });
   const place = (name, L, T, R, B) => {
     const e = room[name], [most, turn, tilt, sw = 0, sh = 0] = stance[name], s = Math.max(0.3, Math.min(most, ((R - L) * px) / (e.r - e.l), ((B - T) * px) / (e.t - e.b)));
