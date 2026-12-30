@@ -48,6 +48,7 @@ html:not(.js) .avatar{display:none}
 /* One line along the top, one along the bottom; letters stretch towards the avatar. */
 .line{position:absolute;left:var(--left,var(--pad));white-space:nowrap}
 .line.a{top:var(--top,5rem);left:50%;translate:-50% 0}.line.b{bottom:var(--bottom,2rem)}
+html:not(.js) .hero h1{font-size:min(14.5vw,26vh)}html:not(.js) .line.a{top:min(5rem,19vh)}html:not(.js) .line.b{bottom:min(5.5rem,9vh);left:50%;translate:-50% 0}
 .line i{display:inline-block;font-style:normal;height:var(--cap,.8em);line-height:var(--cap,.8em);transform-origin:50% 0}
 .line.b i{transform-origin:50% 100%}.line b{display:block;font-weight:400;transform:translateY(var(--drop,0));padding:.3em 0;margin:-.3em 0;
   color:transparent;background:linear-gradient(#8d8d95 22%,#f4f8fa 78%);-webkit-background-clip:text;background-clip:text}
@@ -139,4 +140,7 @@ html:not(.js) .avatar{display:none}
   .contact h2{font-size:34vh;top:11vh}.ask{bottom:35vh}.mail{bottom:18vh;font-size:5vw}.ask{bottom:36vh;max-width:44vw}
   .go{margin-top:.4em}.go a,.go button{padding:1em 0;background-position:0 calc(100% - .75em)}.contact .go{bottom:.2rem}
 }
+/* The smallest phones on their side: a two-line title has to leave room for the text */
+@media(max-height:345px) and (min-aspect-ratio:9/10){.late h2,.rules h2{font-size:min(11vw,17vh);top:7vh}.late .copy,.rules .copy{width:50vw;line-height:1.35}}
+@media(max-height:345px) and (min-aspect-ratio:9/10) and (max-width:530px){.big.top{top:4.9rem}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
