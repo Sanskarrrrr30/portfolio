@@ -79,8 +79,9 @@ html:not(.js) .avatar{display:none}
 .gait .copy{width:min(29rem,40vw)}
 
 .mini h2{font-size:clamp(5.4rem,16vw,23rem);width:min-content;line-height:.66}
+.late h2,.rules h2{font-size:clamp(5.4rem,min(16vw,26vh),23rem)}@media(min-aspect-ratio:9/10) and (min-height:561px) and (min-width:821px){.late .copy{width:min(29rem,38vw)}}
 .copy p+p:not(.go){margin-top:.7em}
-.sales{--glow:#3f2874;--edge:#0b0913}.store{--glow:#4a2769;--edge:#0c0912}.people{--glow:#50265a;--edge:#0c0911}
+.late{--glow:#3f2874;--edge:#0b0913}.rules{--glow:#4a2769;--edge:#0c0912}.people{--glow:#50265a;--edge:#0c0911}
 .study{--glow:#522549;--edge:#0d0910}.lab{--glow:#50273a;--edge:#0d090e}.sea{--glow:#4c2a2e;--edge:#0d090c}
 .study h2{font-size:clamp(4.6rem,12.4vw,18rem);width:max-content;max-width:60vw}
 .past b{font-weight:600;font-size:1.2em}
@@ -133,6 +134,7 @@ html:not(.js) .avatar{display:none}
 @media(max-height:560px) and (min-aspect-ratio:9/10){
   body{font-size:.84rem}
   .mini h2,.gait h2{font-size:min(16vw,30vh);top:11vh}.hisaab h2{top:12vh;font-size:min(17vw,34vh)}
+  .late h2,.rules h2{font-size:min(14vw,23vh);top:9vh}.late .copy p+p:not(.go),.rules .copy p+p:not(.go){margin-top:.35em}
   .side,.copy{bottom:4vh;width:46vw}.gait .copy{width:50vw}.facts{font-size:1rem}
   .contact h2{font-size:34vh;top:11vh}.ask{bottom:35vh}.mail{bottom:18vh;font-size:5vw}.ask{bottom:36vh;max-width:44vw}
   .go{margin-top:.4em}.go a,.go button{padding:1em 0;background-position:0 calc(100% - .75em)}.contact .go{bottom:.2rem}

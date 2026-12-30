@@ -11,7 +11,6 @@ const ball = (i, n) => { const y = 1 - (2 * (i + 0.5)) / n, q = Math.sqrt(1 - y 
 const flow = (x) => [x - Math.floor(x), Math.floor(x)];
 const hide = (o, x = 0, y = 0) => put(o, x, y, 0, 0, 0);
 
-const HEIGHTS = [4, 7, 5, 13, 8, 9], FIRST = HEIGHTS.map((_, i) => HEIGHTS.slice(0, i).reduce((a, b) => a + b, 0) * 9);
 export const frozen = (p) => ease((p - 0.34) / 0.08) * (1 - ease((p - 0.7) / 0.08));
 
 export const shapes = {
@@ -58,17 +57,48 @@ export const shapes = {
     const j = i - 360, [u, k] = flow(j / 60 - w * 0.075); // the ground rolling past
     put(o, mix(-1.15, 1.15, u), -1.02 + rnd(j) * 0.02, (rnd(j, 1) - 0.5) * 0.75, 0.03 * Math.sin(u * Math.PI), 3); o.k = k;
   },
-  bars(o, i, p) {
-    if (i >= 414) return hide(o, 0, -0.8);
-    let b = 5; while (i < FIRST[b]) b--;
-    const j = i - FIRST[b], level = Math.floor(j / 9), g = 0.128, up = ease((p * 2.2 - b * 0.09 - 0.05) / 0.75) * HEIGHTS[b], y = Math.min(level, up);
-    put(o, (b - 2.5) * 0.47 + ((j % 3) - 1) * g, -0.8 + y * g, (Math.floor((j % 9) / 3) - 1) * g, g * 0.5, b === 3 ? 1 : 0);
+  // A delivery truck on the move. Its load turns amber up to 8 of 11 columns: the 72% of late orders that were shipped on time.
+  truck(o, i, p, t) {
+    const g = 0.13, roll = t * 2.2 + p * 16, bob = Math.sin(t * 7) * 0.006, x0 = -1.06, y0 = -0.42 + bob;
+    if (i < 227) {
+      let col, row, z;
+      if (i < 176) { const j = i % 88; col = j % 11; row = Math.floor(j / 11); z = i < 88 ? 0.26 : -0.26; }
+      else if (i < 209) { const j = i - 176; col = j % 11; row = 7; z = (Math.floor(j / 11) - 1) * g; }
+      else { const j = i - 209; col = 0; row = 1 + Math.floor(j / 3); z = ((j % 3) - 1) * g; }
+      return put(o, x0 + col * g, y0 + row * g, z, g * 0.5, ease((p - 0.12) / 0.5) * 8 > col + 0.5 ? 1 : 0);
+    }
+    if (i < 317) {
+      let j = i - 227, col, row, z; const slope = (r, c) => Math.max(0, r - 2) * 0.05 * (c / 4);
+      if (j < 60) { z = j < 30 ? 0.26 : -0.26; j %= 30; col = j % 5; row = Math.floor(j / 5); }
+      else if (j < 78) { j -= 60; col = 4; row = Math.floor(j / 3); z = ((j % 3) - 1) * g; }
+      else { j -= 78; col = j % 4; row = 5; z = (Math.floor(j / 4) - 1) * g; }
+      const glass = (row === 3 || row === 4) && col > 1;
+      return put(o, 0.44 + col * g - slope(row, col), y0 + row * g, z, g * 0.5, glass ? 2 : 4);
+    }
+    if (i < 369) {
+      const j = i - 317, w = Math.floor(j / 13), n = j % 13, a = (n / 12) * TAU - roll, R = n === 12 ? 0 : 0.13;
+      return put(o, (w % 2 ? 0.7 : -0.72) + Math.cos(a) * R, -0.6 + Math.sin(a) * R, w < 2 ? 0.33 : -0.33, n === 12 ? 0.075 : 0.045, n === 12 ? 2 : 3);
+    }
+    const j = i - 369, [u, k] = flow(j / 51 - roll * 0.045); // the road rolling past
+    put(o, mix(-1.25, 1.25, u), -0.81, (rnd(j, 1) - 0.5) * 0.9, 0.028 * Math.sin(u * Math.PI), 2); o.k = k;
   },
-  drums(o, i, p, t) {
-    const d = Math.floor(i / 140), j = i % 140, open = ease((p - 0.25) / 0.45), turn = t * 0.22 * (d % 2 ? -1 : 1), y = (1 - d) * mix(0.62, 0.78, open);
-    if (j < 84) { const a = ((j % 28) / 28 + (Math.floor(j / 28) % 2) / 56) * TAU + turn; return put(o, Math.cos(a) * 0.82, y - 0.13 + Math.floor(j / 28) * 0.17, Math.sin(a) * 0.82, 0.09, d === 1 ? 1 : 0); }
-    let q = j - 84, R = 0.63, n = 22; if (q >= 22) { q -= 22; R = 0.44; n = 16; } if (n === 16 && q >= 16) { q -= 16; R = 0.25; n = 11; } if (n === 11 && q >= 11) { q -= 11; R = 0.08; n = 7; }
-    const a = (q / n) * TAU + turn; put(o, Math.cos(a) * R, y + 0.22, Math.sin(a) * R, 0.09, 2);
+  // A traffic light; scrolling takes it from red to amber to green.
+  signal(o, i, p) {
+    const g = 0.1, y0 = -0.42, lit = p < 0.34 ? 0 : p < 0.56 ? 1 : 2;
+    if (i < 196) { const j = i % 98; return put(o, ((j % 7) - 3) * g, y0 + Math.floor(j / 7) * g, i < 98 ? 0.15 : -0.15, 0.052, 0); }
+    if (i < 272) {
+      const j = (i - 196) % 38, z = i < 234 ? 0.05 : -0.05;
+      if (j < 14) return put(o, -3 * g, y0 + j * g, z, 0.052, 0);
+      if (j < 28) return put(o, 3 * g, y0 + (j - 14) * g, z, 0.052, 0);
+      return put(o, ((j - 28) % 5 - 2) * g, j < 33 ? y0 : y0 + 13 * g, z, 0.052, 0);
+    }
+    if (i < 383) {
+      const j = i - 272, lamp = Math.floor(j / 37), d = Math.sqrt(((j % 37) + 0.5) / 37), a = (j % 37) * GOLD, on = lamp === lit;
+      return put(o, Math.cos(a) * d * 0.17, 0.65 - lamp * 0.42 + Math.sin(a) * d * 0.17, 0.2 + (1 - d * d) * 0.08, on ? 0.043 : 0.036, on ? 2 + lamp : 1);
+    }
+    const j = i - 383; // the pole and its foot
+    if (j < 25) { const a = (j % 5) / 5 * TAU; return put(o, Math.cos(a) * 0.06, -0.5 - Math.floor(j / 5) * 0.1, Math.sin(a) * 0.06, 0.05, 5); }
+    const a = ((j - 25) / 12) * TAU; put(o, Math.cos(a) * 0.19, -1, Math.sin(a) * 0.19, 0.055, 5);
   },
   // Six people; scrolling picks them out one at a time, like a search.
   team(o, i, p, t) {

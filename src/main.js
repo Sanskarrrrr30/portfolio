@@ -59,7 +59,7 @@ const amber = '#ffa560', silver = '#dfe7ec', blue = '#5468ff', violet = '#9478ff
 const colours = {
   cloud: [amber, blue, silver, violet], sort: [amber, silver, blue, violet],
   abacus: [amber, '#8fa0ff', silver, violet, '#b9c3cd', '#7f8899'], walker: ['#7487ff', silver, '#4350c4', '#9aa3b8'],
-  bars: [violet, amber], drums: [silver, amber, violet], team: ['#8c82ab', sand, amber],
+  truck: [violet, amber, silver, '#6a60b0', '#c3b3ff'], signal: ['#6a5fb8', '#2a2547', '#ff5a36', amber, '#7fe0b0', silver], team: ['#8c82ab', sand, amber],
   cap: [violet, '#c3b3ff', amber], flask: [silver, amber, amber, sand], ship: [amber, silver, sand, blue],
   belts: [silver, blue, amber, violet], face: [violet, '#0b0a12', '#ffffff'],
 };
@@ -73,7 +73,7 @@ let W = 16, tall = false, tops = [], vh = innerHeight, active = -1, since = 0;
 // How each object stands: largest size, resting turn, tilt towards you, floor shadow (width, height).
 const stance = {
   face: [2.5, 0, 0, 1.3, -1.35],
-  abacus: [2.9, -0.4, 0.12, 1.9, -1.25], walker: [3.45, -0.5, 0.06, 1.2, -1.07], bars: [2.75, -0.34, 0.22, 2.3, -0.98], drums: [2.55, 0, 0.35, 1.3, -1.2],
+  abacus: [2.9, -0.4, 0.12, 1.9, -1.25], walker: [3.45, -0.5, 0.06, 1.2, -1.07], truck: [3, -0.4, 0.16, 2.1, -0.84], signal: [2.9, -0.4, 0.06, 0.9, -1.06],
   team: [2.75, -0.16, 0.05], cap: [2.85, 0.35, 0.5, 1.5, -1], flask: [2.9, 0, 0.12, 1.3, -1.05], ship: [3, -0.25, 0.12],
 };
 const EYE = 5 / Math.tan((14 * Math.PI) / 180), o = { x: 0, y: 0, z: 0, r: 0, c: 0, k: 0 }, v = { walk: 0, lookX: 0, lookY: 0 };
